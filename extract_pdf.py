@@ -1,11 +1,13 @@
 import fitz
 import os
+import shutil
 
-pdf_path = r"img/Port.pdf"
+pdf_path = r"img/PORTFOLIO.pdf"
 output_dir = r"img/port-pages"
 
-if not os.path.exists(output_dir):
-    os.makedirs(output_dir)
+if os.path.exists(output_dir):
+    shutil.rmtree(output_dir)
+os.makedirs(output_dir)
 
 doc = fitz.open(pdf_path)
 for page_num in range(len(doc)):
