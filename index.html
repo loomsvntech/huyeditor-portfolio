@@ -81,7 +81,7 @@ ul{list-style:none}
 .nums .n{font-size:calc(88*var(--u));font-weight:500;letter-spacing:-.03em;line-height:.9}
 .lab{display:inline-block;background:rgba(0,0,0,.55);padding:4px 10px;font-weight:700;text-transform:uppercase}
 .tools{display:flex;flex-wrap:wrap;gap:calc(16*var(--u));margin-top:12px}
-.tools li{display:block;min-height:0;text-align:center;font-size:12px;color:#d9d6d6}
+.tools svg{width:62%;height:auto;fill:currentColor}.tools li{display:block;min-height:0;text-align:center;font-size:12px;color:#d9d6d6}
 .tools b{display:grid;place-items:center;width:max(38px,calc(46*var(--u)));aspect-ratio:1;margin:0 auto 5px;border:1.5px solid currentColor;border-radius:24%;font-size:max(15px,calc(20*var(--u)));font-weight:600;color:#fff}
 .pills{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
 .pills li,.pill{display:inline-block;min-height:0;border:1px solid rgba(255,255,255,.75);border-radius:99px;padding:4px 14px;font-weight:600;white-space:nowrap}
@@ -244,9 +244,9 @@ dialog::backdrop{background:rgba(6,2,3,.92)}
 
 @media (max-width:800px){
   :root{--u:calc(100vw/700);--pad:20px;--sm:15px}
-  .hero{height:min(150vw,92svh)}.hero .bg{object-position:32% 50%}
+  .hero{height:min(150vw,92svh)}.hero .bg{object-position:50% 30%}
   .hero h1{font-size:13vw;top:36%}.yr{top:calc(36% + 27vw)}.hero:not(.end) .br{display:none}.tc{display:none}.tl,.tr{top:18px}.bl,.br{bottom:18px}
-  .end h2{font-size:15.5vw;top:26%}.end .mail{font-size:19px}.end .br{display:none}
+  .end h2{font-size:15.5vw;top:55%}.key[src*=ctrl]{left:37%!important;top:14%!important}.tools svg{width:66%}.end .mail{font-size:19px}.end .br{display:none}
   .coll{height:128vw}.coll .bg{object-position:50% 100%}.hello{bottom:18px}
 
   .about{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:32px 44px}.me{font-size:11.7vw}.me::after{filter:blur(14px)}
@@ -268,6 +268,38 @@ dialog::backdrop{background:rgba(6,2,3,.92)}
   .fan{height:112vw}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+
+/* ===== HIỆU ỨNG CUỘN (bản v5) ===== */
+/* Khung xem video: dấu X ở góc, mũi tên hai bên */
+@media (prefers-reduced-motion:no-preference){.hero h1 .mb,.hero h1 .mb *,.me,.me::after{will-change:transform}}/* dựng sẵn chữ lớn để cú cuộn đầu không khựng */
+#player{overflow:visible}.pl{gap:8px;width:min(calc(100vw - 176px),calc((100svh - 130px)*var(--r)))}.pl .hd{display:flex;justify-content:space-between;align-items:center;font-size:16px}
+.pl .fw{position:relative}.pl .x,.pl .nv{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:rgba(20,10,12,.72);border:1px solid rgba(255,255,255,.35);transition:background .2s}
+.pl .x:hover,.pl .nv:hover{background:var(--red-2)}.pl .x svg,.pl .nv svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pl .nv{position:absolute;top:50%;translate:0 -50%;width:52px;height:52px}.pl .pv{left:-72px}.pl .nx{right:-72px}
+.pl .ln{justify-content:flex-end}.pl .ln a{text-decoration:underline;text-underline-offset:4px;padding:8px 0}
+@media (max-width:800px){.pl{width:min(calc(100vw - 32px),calc((100svh - 130px)*var(--r)))}.pl .nv{width:44px;height:44px}.pl .pv{left:calc((100% - 100vw)/2 + 6px)}.pl .nx{right:calc((100% - 100vw)/2 + 6px)}}
+/* Parallax: ảnh nền cao hơn khung một chút để có chỗ trôi */
+.fxs .div .bg{top:-14%;height:128%}
+/* Scrollytelling: phần con số đứng yên trong lúc cuộn */
+.story.pin{height:calc(100svh + var(--beats)*var(--beat))}
+.story{--beat:46svh;--beats:4.5}
+.story.pin .ach{--u:min(calc(100vw/1400),calc(100svh/850),1.6px);--pad:calc(56*var(--u));--sm:max(14px,calc(16*var(--u)));font-size:var(--sm);--off:max(0px,calc((100svh - 850*var(--u))/2));position:sticky;top:0;height:100svh;padding-block:calc(var(--pad) + var(--off)) 0}
+.story.pin .fx{margin-top:var(--off)}
+.story.pin h2::before{content:"";position:absolute;inset:-45% -22%;z-index:-1;background:radial-gradient(closest-side,rgba(5,2,3,.88) 35%,transparent)}
+.story.pin .film-a,.story.pin .film-b{width:calc(2300*var(--u))!important}
+.story.pin .stats li{position:relative;background:none;opacity:.004;will-change:transform,opacity}
+.story.pin .stats li::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;background:linear-gradient(180deg,rgba(28,10,12,.2),#170a0c 60%);opacity:var(--c,.01)}
+.story.pin .stats li:nth-child(3)::before{background:linear-gradient(180deg,rgba(60,4,10,.55),#c1121f)}
+.story.pin .film-a{top:auto!important;bottom:calc(100% - 716*var(--u) - var(--off))}.story.pin .film-b{top:auto!important;bottom:calc(100% - 700*var(--u) - var(--off))}
+.story .stats .d{text-wrap:balance}
+.hero picture{position:static!important}
+.story.pin .stats b{font-variant-numeric:tabular-nums}
+/* Sticky: dự án sau trượt lên đè dự án trước */
+.fxs .st{position:sticky;top:min(0px,calc(100svh - var(--h,100svh)));background:#050203;transform-origin:50% 100%}
+.fxs .st::after{content:"";position:absolute;inset:0;z-index:2;background:#050203;opacity:var(--sh,0);pointer-events:none}
+.at{display:block;height:0}
+@media (max-width:800px){.story{--beat:42svh}.story.pin .ach{--u:calc(100vw/700);--pad:20px;--sm:15px;--off:0px}.story.pin .film-a,.story.pin .film-b{width:230%!important}.story.pin .film-a{top:15vw!important;bottom:auto}.story.pin .film-b{top:12vw!important;bottom:auto}.story .stats li{padding-inline:8px}.story.pin .stats{margin-top:min(36vw,16svh)}.story.pin .stats li{min-height:min(180px,23svh);padding-block:8px}.story.pin .stats li:nth-child(2n){margin-top:18px}.story.pin .stats .d{font-size:1em}.story.pin .stats b{margin-bottom:8px}}
+@media (max-width:480px){.tools{display:grid;grid-template-columns:repeat(2,max-content);gap:14px 28px}}
 </style>
 </head>
 <body>
@@ -276,16 +308,15 @@ dialog::backdrop{background:rgba(6,2,3,.92)}
 <main>
 <!-- 1 -->
 <section class="slide hero" id="top">
-  <img class="bg" src="img/v4/hero.webp" alt="" fetchpriority="high" />
+  <picture><source media="(max-width:800px)" srcset="img/v4/hero-cam-m.webp" /><img class="bg" src="img/v4/hero-cam.webp" alt="" fetchpriority="high" /></picture>
   <img class="key" data-d="30" src="img/v4/key-c.webp" alt="" style="width:17%;left:17%;top:54%" />
   <img class="key" data-d="-22" src="img/v4/key-v.webp" alt="" style="width:13%;left:24%;top:-7%;filter:blur(3px)" />
   <img class="key" data-d="16" src="img/v4/key-space.webp" alt="" style="width:17%;left:4%;top:45%;filter:blur(1px)" />
   <h1><span class="mb l">PORTFOLIO</span> <span class="mb">VIDEO EDITOR</span></h1>
-  <img class="key" data-d="-14" src="img/v4/key-ctrl.webp" alt="" style="width:11%;left:59%;top:20%" />
+  <img class="key" data-d="-14" src="img/v4/key-ctrl.webp" alt="" style="width:11%;left:9%;top:21%" />
   <img class="key" data-d="24" src="img/v4/key-i.webp" alt="" style="width:9%;left:60%;top:62%" />
   <img class="key" data-d="-34" src="img/v4/key-o.webp" alt="" style="width:15%;left:89%;top:70%;filter:blur(4px)" />
   <div class="c tl">HUY ĐẶNG /<br />VIDEO EDITOR</div><div class="c tc">Kể chuyện bằng những thước phim</div><div class="c tr">HUY ĐẶNG /<br />DIGITAL MARKETING</div>
-  <div class="c yr">©2026</div>
   <div class="c bl"><b>Liên hệ: <svg class="ar"><use href="#a"/></svg></b><br /><a href="mailto:huydangforwork@gmail.com">huydangforwork@gmail.com</a></div>
   <div class="c br">huydangeditor.io.vn</div>
 </section>
@@ -318,7 +349,7 @@ dialog::backdrop{background:rgba(6,2,3,.92)}
     <h2 class="h-w">Kinh nghiệm<br />làm việc <svg class="ar"><use href="#a"/></svg></h2>
     <ol class="nums" style="list-style:none">
       <li><span class="n mb">01</span><div><span class="lab">Học vấn</span><p style="margin-top:10px">Cao đẳng FPT Polytechnic<br /><em>Chuyên ngành Digital Marketing</em></p></div></li>
-      <li><span class="n mb">02</span><div><span class="lab">Phần mềm</span><ul class="tools"><li><b>Pr</b>Premiere</li><li><b>Ae</b>After Effects</li><li><b>Dv</b>DaVinci Resolve</li><li><b>Cc</b>CapCut PC</li></ul></div></li>
+      <li><span class="n mb">02</span><div><span class="lab">Phần mềm</span><ul class="tools"><li><b>Pr</b>Premiere</li><li><b>Ae</b>After Effects</li><li><b><svg viewBox="100 90 400 400" aria-hidden="true"><path d="M294 297C262 262 222 235 222 186A78 78 0 0 1 378 186C378 235 338 262 306 297Q300 303 294 297Z" transform="rotate(0 300 313)"/><path d="M294 297C262 262 222 235 222 186A78 78 0 0 1 378 186C378 235 338 262 306 297Q300 303 294 297Z" transform="rotate(120 300 313)"/><path d="M294 297C262 262 222 235 222 186A78 78 0 0 1 378 186C378 235 338 262 306 297Q300 303 294 297Z" transform="rotate(240 300 313)"/></svg></b>DaVinci Resolve</li><li><b><svg viewBox="265 146 207 207" aria-hidden="true"><path d="M272 204V194A20 20 0 0 1 292 174H408A20 20 0 0 1 428 194V204Z"/><path d="M272 296V306A20 20 0 0 0 292 326H408A20 20 0 0 0 428 306V296Z"/><path d="M272 224L465 324.7V294L290 203H272Z"/><path d="M272 276L465 175.3V206L290 297H272Z"/></svg></b>CapCut PC</li></ul></div></li>
       <li><span class="n mb">03</span><div><span class="lab">AI Tools</span><ul class="pills"><li>ChatGPT</li><li>Claude</li><li>Gemini</li></ul></div></li>
       <li><span class="n mb">04</span><div><span class="lab">Kỹ năng</span><ul class="pills"><li class="on">Dựng video</li><li class="on">Motion graphic</li><li>Quay phim</li><li>Kịch bản</li><li>Chạy quảng cáo</li></ul></div></li>
     </ol>
@@ -335,14 +366,14 @@ dialog::backdrop{background:rgba(6,2,3,.92)}
 </section>
 
 <!-- 5 -->
-<section class="slide ach">
+<div class="story"><section class="slide ach">
   <img class="fx film-b" data-d="-26" src="img/v4/film-b.webp" alt="" loading="lazy" style="left:-3%;width:108%;top:calc(-60*var(--u));opacity:.75" />
   <h2><span class="mb r" style="margin-left:auto">Những con số</span><span class="mb r" style="margin-left:auto">nói gì về</span><span class="mb l">công việc của tôi?</span></h2>
   <img class="fx film-a" data-d="18" src="img/v4/film-a.webp" alt="" loading="lazy" style="left:-4%;width:109%;top:calc(-30*var(--u))" />
   <img class="fx" data-d="-20" src="img/v4/key-o.webp" alt="" loading="lazy" style="width:9%;right:4%;top:calc(230*var(--u))" />
   <ul class="stats"><li><b class="mb">4.8M</b><span class="d">View của video viral<br />trên TikTok</span></li><li><b class="mb">24K+</b><span class="d">Xây dựng và quản lý<br />kênh TikTok</span></li><li><b class="mb">500+</b><span class="d">Khách hàng tiềm năng<br />từ nội dung và quảng cáo</span></li><li><b class="mb">1 tỷ</b><span class="d">Đồng doanh thu mang về<br />trong 6 tháng, năm 2025</span></li></ul>
   <img class="fx" data-d="26" src="img/v4/key-c.webp" alt="" loading="lazy" style="width:10%;left:-5%;top:calc(690*var(--u));filter:blur(2px)" />
-</section>
+</section></div>
 
 <!-- 6 -->
 <section class="slide toc" id="mucluc">
@@ -386,7 +417,7 @@ dialog::backdrop{background:rgba(6,2,3,.92)}
   <div class="ev"><div class="frame"><img src="img/v4/c-happybook.webp" alt="Kênh TikTok Happybook Travel" loading="lazy" /></div>
     <button type="button" class="phone" data-id="1ebltAus1bCIQTcx8bQkLc5FJhAHyZ2s7" aria-label="Xem video 4.8 triệu lượt xem"><span class="in"><img src="img/v4/s-diadiem.webp" alt="" loading="lazy" /><span class="play-i"></span></span></button></div>
 </section>
-<section class="slide shots"><div class="v5" data-set="happy"></div></section>
+<section class="slide shots"><div class="v5" data-set="happy" style="--n:6"></div></section>
 
 <div data-tick="SHORT-FORM/"></div>
 <section class="slide cs">
@@ -411,7 +442,7 @@ dialog::backdrop{background:rgba(6,2,3,.92)}
   <h3 class="cl">PHOENIX BEAUTY BAR <small>(Spa)</small></h3>
   <div class="inf"><dl><dt>Vai trò</dt><dd>Editor</dd></dl><dl><dt>Thời gian</dt><dd>12/2025 - 01/2026</dd></dl></div>
 </section>
-<section class="slide shots"><div class="v5" data-set="spa"></div></section>
+<section class="slide shots"><div class="v5" data-set="spa" style="--n:6"></div></section>
 
 <!-- 02 -->
 <div id="sukien" data-div="02" data-t="Sự kiện|&amp; Recap"></div>
@@ -433,22 +464,22 @@ dialog::backdrop{background:rgba(6,2,3,.92)}
 <div id="ai" data-div="05" data-t="AI Edit"></div>
 <section class="slide paper intro"><em>Dựng cùng AI</em><div><p>Nhân vật ong AloHouse dẫn chuyện, căn bếp từ nét vẽ thành hình thật, tấm vật liệu tách lớp. Đây là những video tôi thực hiện với sự hỗ trợ của công cụ AI.</p><div class="nm"><span>ALOHOUSE</span></div></div></section>
 <div data-tick="AI EDIT/"></div>
-<section class="slide shots"><div class="note">Nhân vật hoạt hình và hình động sản phẩm</div><div class="v5" data-set="ai1" style="--n:4"></div><div class="note" style="margin-top:calc(60*var(--u))">Cánh tủ nhôm tổ ong</div><div class="v5" data-set="ai2"></div></section>
+<section class="slide shots"><div class="note">Nhân vật hoạt hình và hình động sản phẩm</div><div class="v5" data-set="ai1" style="--n:4"></div><div class="note" style="margin-top:calc(60*var(--u))">Cánh tủ nhôm tổ ong</div><div class="v5" data-set="ai2" style="--n:6"></div></section>
 
 <!-- Cuối -->
 <section class="slide hero end" id="lienhe">
-  <img class="bg" src="img/v4/hero.webp" alt="" loading="lazy" style="transform:scaleX(-1)" />
+  <picture><source media="(max-width:800px)" srcset="img/v4/end-cam-m.webp" /><img class="bg" src="img/v4/end-cam.webp" alt="" loading="lazy" /></picture>
   <img class="key" data-d="26" src="img/v4/key-h.webp" alt="" loading="lazy" style="width:14%;left:70%;top:4%" />
   <img class="key" data-d="-20" src="img/v4/key-d.webp" alt="" loading="lazy" style="width:12%;left:10%;top:58%;filter:blur(2px)" />
   <h2><span class="mb l">Cảm ơn</span><span class="mb">đã xem</span></h2>
-  <div class="c tl">HUY ĐẶNG /<br />VIDEO EDITOR</div><div class="c tr">©2026</div>
+  <div class="c tl">HUY ĐẶNG /<br />VIDEO EDITOR</div>
   <div class="c bl"><a class="mail" href="mailto:huydangforwork@gmail.com">huydangforwork@gmail.com</a><div class="ls"><a href="https://zalo.me/0971627929" target="_blank" rel="noopener">Zalo 0971 627 929</a><a href="img/PORTFOLIO.pdf" target="_blank" rel="noopener">Portfolio PDF</a></div></div>
   <div class="c br">huydangeditor.io.vn</div>
 </section>
 </main>
 
 <a class="btn up-b" href="#mucluc">Mục lục</a>
-<dialog id="player" aria-labelledby="pt"><div class="pl"><div class="fr"></div><div class="ln"><b id="pt"></b><div><button type="button" data-step="-1">Trước</button><button type="button" data-step="1">Sau</button><a target="_blank" rel="noopener">Mở trên Drive</a><button type="button" data-x>Đóng</button></div></div></div></dialog>
+<dialog id="player" aria-labelledby="pt"><div class="pl"><div class="hd"><b id="pt"></b><button type="button" class="x" data-x aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="fw"><div class="fr"></div><button type="button" class="nv pv" data-step="-1" aria-label="Video trước"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" class="nv nx" data-step="1" aria-label="Video sau"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div><div class="ln"><a target="_blank" rel="noopener">Xem thêm trên Drive</a></div></div></dialog>
 <dialog id="cv" aria-label="CV"><div class="pg"><div class="bz"><span>CV Đặng Hoài Huy</span><button type="button" data-x>Đóng</button></div><img src="img/v4/cv.webp" width="2000" height="2829" loading="lazy" alt="CV Đặng Hoài Huy" /></div></dialog>
 
 <script>
@@ -461,7 +492,8 @@ const S = {
     {id:'1RHXIGTSKxqOmjIvcnJibukmo2VvTGfCV', pf:'TikTok', t:'Kyrgyzstan, nơi đẹp như Thụy Sĩ', p:'s-kyrgyz', v:'620K view'},
     {id:'1_mTY0h3lftnqmQFsNVQ7PboZEq6e0RQ-', pf:'TikTok', t:'Nơi gần thiên đường nhất', p:'s-thienduong', v:'13.4K view'},
     {id:'1EtfsZT2y6m_JE6u9lPf_3ttvdku6ZIDI', pf:'Reels Ads', t:'Quảng cáo Saigon Cruise', p:'s-cruise'},
-    {id:'1OKwMxkEAz5o0noGKT2_yoedwlNj4QzjW', pf:'TikTok/Reels Ads', t:'Làm visa Mỹ giá chỉ 1,5 triệu', p:'s-visa'}],
+    {id:'1OKwMxkEAz5o0noGKT2_yoedwlNj4QzjW', pf:'TikTok/Reels Ads', t:'Làm visa Mỹ giá chỉ 1,5 triệu', p:'s-visa'},
+    {id:'14YMqR_7N1AADHPmLoxzw96taHaxdXp-9', pf:'Reels', t:'Trải nghiệm du thuyền trên sông Sài Gòn', p:'s-duthuyen'}],
   alo: [
     {id:'1gHL68qVqs92V-MzL32CgjWCAGfJHmFgx', pf:'TikTok/Reels', t:'Thi công tủ bếp', p:'s-thicong'},
     {id:'1zW8owv4im0FF49_o22gkYjb25dcehV_h', pf:'TikTok/Reels', t:'Công trình tủ bếp Nhà Bè', p:'s-nhabe'},
@@ -479,17 +511,18 @@ const S = {
     {id:'1JYZHQsoGpWx95xuJaiJ25ERH9W7ecWJM', pf:'Instagram', t:'Spa reels 8', p:'p-reels8'},
     {id:'1xgvGIuvjP2lLiVzcq0QLBTHIFrz44yMJ', pf:'Instagram', t:'Spa, chào năm mới', p:'p-ny5'},
     {id:'1DSALmMgMs6emvb-n3kVvhxjcSncXb27W', pf:'Instagram', t:'Spa, năm mới', p:'p-ny2'},
-    {id:'14ANJFzztNVLGYO9EBAUczaPdFUqZsW8D', pf:'Instagram', t:'Spa, Noel', p:'p-noel'}],
+    {id:'14ANJFzztNVLGYO9EBAUczaPdFUqZsW8D', pf:'Instagram', t:'Spa, Noel', p:'p-noel'},
+    {id:'1sndrc2rBZse8UqrrdOi3mZeiPKkOoDBt', pf:'Instagram', t:'Spa, khoảnh khắc thư giãn', p:'p-thugian'}],
   /* sự kiện và TVC: xếp từ mới tới cũ, role = vai trò */
   ev: [
     {id:'1CzUjgZj28GBhUP9HmJcrNQujMJhUnDOM', t:'ALOHOUSE - RECAP 2026', k:'RECAP', p:'e-aloh26', d:'4 phút 38', y:'12/2026', role:'Script, Cameraman, Editor'},
     {id:'1e5gx7PujUzfr7R-X5NjfqHE3dt0wWJZ0', t:'ALOHOUSE - VIFA 2026', k:'EVENT', p:'e-vifa', d:'3 phút 35', y:'09/2026', role:'Script, Cameraman, Editor'},
     {id:'1zHy1IFMlLFDSlngOM_2FSrx07xzoTtj3', t:'ALOHOUSE - KHAI TRƯƠNG ĐỒNG NAI', k:'EVENT', p:'e-dongnai', d:'3 phút 35', y:'07/2026', role:'Script, Cameraman, Editor'},
     {id:'1zFtdm_7qSHHcOD3y44l7blCh0i69hIE8', t:'ALOHOUSE - VIETBUILD 2026', k:'Triển lãm', p:'e-vietbuild', d:'1 phút 55', y:'06/2026', role:'Script, Cameraman, Editor'},
-    {id:'1zD9TjnLq_TpJPaLYfVr0_lS6AuVJjl5H', t:'ROAD TO VCS - RECAP', k:'Giải game', p:'e-rtvcs', d:'4 phút 51', y:'05/2026', role:'Script, Cameraman, Editor'}],
+    {id:'1zD9TjnLq_TpJPaLYfVr0_lS6AuVJjl5H', t:'ROAD TO VCS - RECAP', k:'Giải game', p:'e-rtvcs', d:'4 phút 51', y:'05/2026', role:'Script, Editor'}],
   tv: [
     {id:'1O2pCJd2euUdh9kUvRsEHJEMfjQ1LdgXm', t:'HORUS POWER - TVC', p:'t-horus', d:'3 phút 01', y:'10/2026', role:'Editor'},
-    {id:'1ngnLaoJdkWzhMrYYCKhpttYcMt-tlLt9', t:'VÕ LÂM HẮC ĐẠO - GAME ADS', p:'t-volam3', k:'Quảng cáo game', d:'3 video', y:'10/2026', role:'Script, Cameraman, Editor',
+    {id:'1ngnLaoJdkWzhMrYYCKhpttYcMt-tlLt9', t:'VÕ LÂM HẮC ĐẠO - GAME ADS', p:'t-volam3', k:'Quảng cáo game', d:'3 video', y:'10/2026', role:'Editor',
       more:[{id:'1MouqbeOHlFIxRmRmKWHyat8w2puc2ihV', t:'VÕ LÂM HẮC ĐẠO, video 2', p:'t-volam1'},{id:'1ZSBKk-TKiGFStm8WfmfelMTjehKhily1', t:'VÕ LÂM HẮC ĐẠO, video 3', p:'t-volam2'}]},
     {id:'1ovvT7PBhwzG9J6cBsvkZb2cWllXnzKp2', t:'ALOHOUSE - TVC', p:'t-aloh', low:1, d:'3 phút 26', y:'07/2026', role:'Script, Cameraman, Editor'}],
   /* motion: mới tới cũ, mỗi hàng tự chia rộng theo tỉ lệ r */
@@ -517,7 +550,8 @@ const S = {
     {id:'1gvZgoAG5dXxWDbYTLBElb6qfCKtilvIx', pf:'TikTok/Reels', t:'Vì sao cánh tủ hỏng sau 3 năm', p:'ai-canh5'},
     {id:'1yk1OuSMnkSEw6hd5BQpQsk4VIq35xoU4', pf:'TikTok/Reels', t:'Cánh tủ dày 18 li', p:'ai-canh4'},
     {id:'1pEf_g01GAI79czl98LRLMtWTv_rMemA9', pf:'TikTok/Reels', t:'Kết cấu lõi nhôm tổ ong', p:'ai-canh3'},
-    {id:'1UnFGDNlbJb9J2HcfT9zVtaLDS6YcgRP9', pf:'TikTok/Reels', t:'Cánh tủ bếp nhôm tổ ong', p:'ai-canh2'}]
+    {id:'1UnFGDNlbJb9J2HcfT9zVtaLDS6YcgRP9', pf:'TikTok/Reels', t:'Cánh tủ bếp nhôm tổ ong', p:'ai-canh2'},
+    {id:'1j6mYxmY3nngVvg7ae3xeCJ3Xtpl0p3Le', pf:'TikTok/Reels', t:'Đổi bếp đẹp, giữ thùng tủ cũ', p:'ai-canh1'}]
 };
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const src = p => (p.includes('/') ? p : 'img/v4/' + p) + '.webp', ar = c => `<svg class="ar ${c || ''}"><use href="#a"/></svg>`;
@@ -532,7 +566,7 @@ const still = (v, a, b) => `<div class="stagev"><button type="button" data-in="$
 const info = v => `<dl><dt>Vai trò</dt><dd>${v.role}</dd></dl><dl><dt>Thời gian</dt><dd>${v.y}</dd></dl>${v.d ? `<dl><dt>Thời lượng</dt><dd>${v.d}</dd></dl>` : ''}`;
 const when = v => v.y.slice(3) + v.y.slice(0, 2), all = [...S.ev.map((v, i) => ({v, h: 'ev' + i})), ...S.tv.map((v, i) => ({v, h: 'tv' + i}))].sort((a, b) => when(b.v) - when(a.v));
 $('#evg').innerHTML = all.map(({v, h}) => `<li><a href="#${h}"><img src="${src(v.p)}" alt="" loading="lazy" /><b>${v.t}</b>${v.y}</a></li>`).join('');
-const block = (v, id, tk, k) => (add(v, H), `<article id="${id}">${tick(tk)}${still(v, v.k ? `[${v.k.toUpperCase()}]` : k)}<div class="red"><h3>${v.t}</h3>${info(v)}</div>${v.more ? `<div class="duo">${v.more.map(m => (add(m, H), still(m))).join('')}</div>` : ''}</article>`);
+const block = (v, id, tk, k) => (add(v, H), `<i class="at" id="${id}"></i><article class="st">${tick(tk)}${still(v, v.k ? `[${v.k.toUpperCase()}]` : k)}<div class="red"><h3>${v.t}</h3>${info(v)}</div>${v.more ? `<div class="duo">${v.more.map(m => (add(m, H), still(m))).join('')}</div>` : ''}</article>`);
 $('#evs').innerHTML = S.ev.map((v, i) => block(v, 'ev' + i, 'VIDEO SỰ KIỆN/', '')).join('');
 $('#tvs').innerHTML = S.tv.map((v, i) => block(v, 'tv' + i, 'TVC &amp; QUẢNG CÁO/', '[TVC]')).join('');
 let mi = 0;
@@ -562,11 +596,72 @@ if (!calm) { const io = new IntersectionObserver(es => es.forEach(e => { if (!e.
   (function f(t) { const p = Math.min(1, Math.max(0, (t - t0) / 900)), q = Math.pow(1 - p, 3); m.g.setAttribute('stdDeviation', `0 ${m.k * (1 + 5 * q)}`); p < 1 ? requestAnimationFrame(f) : m.run = 0; })(t0); }), {threshold: .4}); mbs.forEach(m => io.observe(m.el)); }
 
 /* phím và dải phim trôi nhẹ theo cuộn, chuột */
-const par = $$('[data-d]').map(el => ({el, d: +el.dataset.d, p: el.parentElement})); let mx = 0, q = 0;
-const drift = () => { q = 0; par.forEach(o => { const r = o.p.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; o.el.style.transform = `translate(${mx * o.d}px,${k * o.d * 3}px) rotate(${k * o.d * .25}deg)`; }); };
+const par = $$('[data-d]').map(el => ({el, d: +el.dataset.d, p: el.parentElement, f: el.closest('.hero:not(.end)') ? 7 : 3})); let mx = 0, q = 0;
+const drift = () => { q = 0; par.forEach(o => { const r = o.p.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; const k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight; o.el.style.transform = `translate(${mx * o.d}px,${k * o.d * o.f}px) rotate(${k * o.d * .25}deg)`; }); };
 const ask = () => { q ||= requestAnimationFrame(drift); };
 if (!calm) { addEventListener('scroll', ask, {passive: true}); addEventListener('pointermove', e => { mx = e.clientX / innerWidth - .5; ask(); }, {passive: true}); drift(); }
 const ub = $('.up-b'), tc = $('#mucluc'); addEventListener('scroll', () => ub.classList.toggle('on', scrollY > tc.offsetTop + tc.offsetHeight && scrollY + innerHeight * .6 < $('.end').offsetTop), {passive: true});
+
+/* ===== HIỆU ỨNG CUỘN (bản v5): parallax, kể chuyện theo cuộn, xếp lớp ===== */
+if (!calm) {
+  document.documentElement.classList.add('fxs');
+  const cl = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x)), ez = x => x * x * (3 - 2 * x);
+  /* 1. parallax: bìa và năm bìa chương */
+  const hero = $('#top'), hb = $('.bg', hero), hl = $$('h1 .mb', hero);
+  const divs = $$('.div').map(s => ({s, bg: $('.bg', s), h: $('h2', s), n: $('.no', s)}));
+  const parallax = V => {
+    const H = hero.offsetHeight, p = scrollY / H;
+    if (p <= 1) { hb.style.translate = `0 ${p * H * .22}px`; hl[0].style.translate = `${p * 11}vw 0`; hl[1].style.translate = `${-p * 11}vw 0`; }
+    divs.forEach(d => { const r = d.s.getBoundingClientRect(); if (r.bottom < 0 || r.top > V) return; const k = (r.top + r.height / 2 - V / 2) / (V + r.height) * 2;
+      d.bg.style.translate = `0 ${-k * r.height * .13}px`; d.h.style.translate = `0 ${-k * r.height * .1}px`; d.n.style.translate = `0 ${k * r.height * .24}px`; });
+  };
+  /* 2. những con số: hiện từng số ở giữa, đếm lên; số cuối về ô của mình, ba ô kia hiện theo */
+  const story = $('.story'), ach = $('.ach', story), fa = $('.film-a', ach), fb = $('.film-b', ach);
+  const cards = $$('.stats li', ach).map(li => { const b = $('b', li), full = $('.s', b).textContent, m = full.match(/^([\d.]+)(.*)$/); b.setAttribute('aria-label', full); return {li, sp: $$('span', b), full, to: +m[1], un: m[2], dec: m[2].includes('tỷ') || m[1].includes('.') ? 1 : 0}; });
+  let beat = 1, S0 = 2.1, w = 0, more = 0;
+  const setup = () => {
+    story.classList.add('pin'); if (ach.scrollHeight > ach.clientHeight + 2 && $('.stats').offsetTop + $('.stats').offsetHeight > ach.clientHeight - 8) story.classList.remove('pin');
+    const on = story.classList.contains('pin'), g = $('.stats'); beat = (story.offsetHeight - ach.offsetHeight) / 4.5 || 1; S0 = innerWidth <= 800 ? 1.85 : 2.1;
+    cards.forEach(c => { c.x = g.offsetWidth / 2 - (c.li.offsetLeft + c.li.offsetWidth / 2); c.y = g.offsetHeight * (innerWidth <= 800 ? .47 : .5) - (c.li.offsetTop + c.li.offsetHeight / 2); if (!on) { c.li.style.cssText = ''; c.sp.forEach(s => s.textContent = c.full); } });
+  };
+  /* chỗ dừng của từng số: cuộn qua ngưỡng là số tự lướt tiếp tới chỗ dừng rồi mới ngừng */
+  let ps = null, fs = 0, tl = 0;
+  const stop = p => { if (p < -.12) return p; const i = [.72, 1.6, 2.5, 3.4].findIndex(x => p < x); return i < 0 ? 4.5 : i + .45 + cl(p - i - .45, -.5, .5) * .12; };
+  const tell = V => {
+    const r = story.getBoundingClientRect(); if (!story.classList.contains('pin')) return; const raw = -r.top / beat, goal = cl(stop(raw), -9, 4.5), now = performance.now(), dt = Math.min(.05, (now - tl) / 1000); tl = now;
+    if (r.bottom < 0 || r.top > V || ps === null) { ps = goal; fs = raw; if (r.bottom < -V || r.top > V * 2) return; }
+    ps += (goal - ps) * (1 - Math.exp(-dt * 5.2)); fs += (raw - fs) * (1 - Math.exp(-dt * 4)); if (Math.abs(goal - ps) < .002) ps = goal; else more = 1; if (Math.abs(raw - fs) > .004) more = 1;
+    const p = ps, f = cl(fs / 4.5);
+    const go = Math.max(0, Math.min(fa.offsetWidth * .26, fa.offsetWidth * .97 - innerWidth)); fa.style.translate = `${-f * go}px 0`; fb.style.translate = `${(f - 1) * go}px 0`;
+    cards.forEach((c, i) => { const t = p - i, last = i === cards.length - 1, a = cl((t + .22) / .24), n = cl((t + .22) / .55), e = cl((p - 3.9 - i * .05) / .3);
+      let o, x = c.x, y = c.y, s = S0, bg;
+      if (last) { const m = ez(cl((t - .62) / .45)); o = a; x *= 1 - m; y = y * (1 - m) + (1 - a) * 46; s = S0 + (1 - S0) * m; bg = cl((m - .45) / .55); }
+      else if (p < 3.8) { const u = cl((t - .66) / .2); o = a * (1 - u); y += (1 - a) * 46 - u * 46; bg = 0; }
+      else { o = bg = e; x = 0; y = (1 - ez(e)) * 50; s = 1; }
+      c.li.style.opacity = cl(o, .004, .999);/* không để 0: trình duyệt vẽ sẵn, khỏi khựng */ c.li.style.zIndex = last ? 2 : 1; c.li.style.setProperty('--c', cl(bg, .01, .999));
+      c.li.style.transform = s === 1 && !y ? 'none' : `translate(${x}px,${y}px) scale(${s})`;
+      const tx = n >= 1 ? c.full : (c.to * (1 - Math.pow(1 - n, 3))).toFixed(c.dec) + c.un; if (tx !== c.tx) c.sp.forEach(x => x.textContent = c.tx = tx); });
+  };
+  /* 3. dự án sự kiện, TVC xếp lớp */
+  const sts = $$('.st').map(el => ({el, at: el.previousElementSibling, nx: el.nextElementSibling, h: 0}));
+  const measure = () => sts.forEach(o => { o.h = o.el.offsetHeight; o.el.style.setProperty('--h', o.h + 'px'); });
+  const stack = V => sts.forEach(o => { if (!o.nx) return; const y = o.nx.getBoundingClientRect().top, top = Math.min(0, V - o.h), k = cl(1 - (y - top) / o.h); if (k === o.k) return; o.k = k; o.el.style.setProperty('--sh', (k * .72).toFixed(3)); o.el.style.scale = k ? 1 - k * .06 : ''; });
+  document.addEventListener('focusin', e => { const o = sts.find(o => o.el.contains(e.target)); if (o && o.k > .5) o.at.scrollIntoView(); });
+  const run = () => { w = 0; more = 0; const V = innerHeight; parallax(V); tell(V); stack(V); if (more) go(); }, go = () => { w ||= requestAnimationFrame(run); };
+  const re = () => { setup(); measure(); go(); };
+  addEventListener('scroll', go, {passive: true}); addEventListener('resize', re); document.fonts?.ready.then(re); new ResizeObserver(() => { measure(); go(); }).observe($('#evs')); re();
+  /* 4. đà trượt cho cả trang khi lăn chuột (điện thoại đã có đà sẵn nên giữ nguyên) */
+  let to = scrollY, at = scrollY, on = 0, lt = 0, lw = 0, pad = false;
+  const halt = () => { on = 0; to = at = scrollY; }, lim = () => document.documentElement.scrollHeight - innerHeight;
+  const glide = n => { if (!on) return; if (Math.abs(scrollY - at) > 4) return halt(); const dt = Math.min(.05, (n - lt) / 1000); lt = n; at += (to - at) * (1 - Math.exp(-dt * 5)); if (Math.abs(to - at) < .5) at = to;
+    scrollTo({top: at, behavior: 'instant'}); at = Math.abs(scrollY - at) > 1.5 ? scrollY : at; at === to ? on = 0 : requestAnimationFrame(glide); };
+  addEventListener('wheel', e => { if (e.ctrlKey || e.shiftKey || document.querySelector('dialog[open]') || Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
+    /* touchpad gửi nhiều nhịp nhỏ và đã có đà riêng: để nguyên */
+    if (e.timeStamp - lw > 200) pad = !e.deltaMode && Math.abs(e.deltaY) < 50; lw = e.timeStamp; if (pad) return on && halt(); e.preventDefault();
+    if (!on) to = at = scrollY; const r = story.getBoundingClientRect(), g = r.top <= 1 && r.bottom >= innerHeight ? 1.45 : 1.2;
+    to = cl(to + e.deltaY * (e.deltaMode === 1 ? 34 : e.deltaMode === 2 ? innerHeight : 1) * g, 0, lim()); if (!on) { on = 1; lt = performance.now(); requestAnimationFrame(glide); } }, {passive: false});
+  ['pointerdown', 'keydown', 'click', 'touchstart'].forEach(k => addEventListener(k, () => on && halt(), {passive: true, capture: true}));
+}
 
 /* xem video */
 const player = $('#player'), box = $('.pl', player); let cur = 0;
@@ -579,6 +674,7 @@ document.addEventListener('click', e => {
   const s = e.target.closest('[data-step]'); if (s) return show(cur + +s.dataset.step);
   if (e.target.closest('[data-x]') || e.target.tagName === 'DIALOG') e.target.closest('dialog').close();
 });
+player.addEventListener('keydown', e => { const d = {ArrowLeft: -1, ArrowRight: 1}[e.key]; if (d) { e.preventDefault(); show(cur + d); } });
 player.addEventListener('close', () => $('.fr', box).replaceChildren());
 </script>
 </body>
