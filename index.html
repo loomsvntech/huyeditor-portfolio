@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>Đặng Hoài Huy | Portfolio Video Editor</title>
 <meta name="description" content="Portfolio của Đặng Hoài Huy: short video, recap sự kiện, TVC, motion graphic và AI edit." />
+<link rel="canonical" href="https://huydangeditor.io.vn/" />
+<link rel="alternate" hreflang="vi" href="https://huydangeditor.io.vn/" />
+<link rel="alternate" hreflang="en" href="https://huydangeditor.io.vn/en" />
+<link rel="alternate" hreflang="x-default" href="https://huydangeditor.io.vn/" />
 <link rel="icon" href="img/logo-huy-dang-editor.jpg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -112,13 +116,13 @@ ul{list-style:none}
 
 /* 7. Về các dự án (nền giấy) */
 .paper{background:var(--paper);color:#0d0d0d}
-.proj{min-height:calc(1050*var(--u))}
-.proj .cor{position:absolute!important;right:var(--pad);top:calc(120*var(--u));font-size:calc(34*var(--u))}
-.stag{display:grid;grid-template-columns:302fr 155fr 155fr 302fr 155fr 155fr;gap:calc(13*var(--u));margin-top:calc(66*var(--u));align-items:start}
-.stag figure:nth-child(n+3){margin-top:calc(186*var(--u))}
-.stag img{width:100%;object-fit:cover;height:calc(187*var(--u))}
-.stag .big img{height:calc(372*var(--u))}
-.stag figcaption{text-align:right;margin-top:6px;font-size:max(13px,calc(14*var(--u)))}
+.proj .cor{position:absolute!important;right:var(--pad);top:calc(56*var(--u));font-size:calc(34*var(--u))}
+/* 6 ảnh: video ngang giữ khổ 16:9, video dọc giữ khổ 9:16, các mép thẳng hàng */
+.stag{display:grid;grid-template:repeat(3,minmax(0,1fr))/repeat(4,minmax(0,1fr));gap:calc(14*var(--u));aspect-ratio:1288/554;margin-top:calc(66*var(--u))}
+.stag figure{position:relative;overflow:hidden;min-width:0;min-height:0;border-radius:calc(8*var(--u))}
+.stag .d1{grid-area:1/1/4/2}.stag .n1{grid-area:1/2}.stag .n2{grid-area:2/2}.stag .n3{grid-area:3/2}.stag .d2{grid-area:1/3/4/4}.stag .d3{grid-area:1/4/4/5}
+.stag img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.stag figcaption{position:absolute;inset:auto 0 0;padding:26px 12px 9px;background:linear-gradient(transparent,rgba(0,0,0,.72));color:#fff;font-weight:500;font-size:max(13px,calc(15*var(--u)))}
 .proj h2{font-size:calc(152*var(--u));font-weight:300;letter-spacing:-.045em;line-height:1;text-transform:uppercase;margin-top:calc(70*var(--u))}
 .proj h2 .mb{margin-inline:auto}
 
@@ -190,7 +194,7 @@ button:hover>.play-i,button:hover .play-i{background:var(--red-2);transform:scal
 .stagev>button{position:absolute;inset:0;width:100%}
 .stagev img{width:100%;height:100%;object-fit:cover;transition:transform .8s}
 .stagev button:hover img{transform:scale(1.02)}
-.stagev iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.stagev iframe,.stagev video{position:absolute;inset:0;width:100%;height:100%;border:0;background:#000;object-fit:contain}
 .duo .play-i{width:max(44px,calc(56*var(--u)))}
 .stagev .lb{position:absolute;inset:calc(26*var(--u)) var(--pad) auto;display:flex;justify-content:space-between;text-shadow:0 1px 10px #000;font-weight:500}
 .stagev button::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.45),transparent 26%);pointer-events:none}
@@ -230,13 +234,17 @@ button:hover>.play-i,button:hover .play-i{background:var(--red-2);transform:scal
 .end .ls{display:flex;gap:calc(26*var(--u));margin-top:12px}.end .ls a:hover,.end .mail:hover{color:#ffc9bd}
 .end .ls a{text-decoration:underline;text-underline-offset:4px}
 
-.up-b{position:fixed;left:50%;translate:-50% 0;bottom:14px;z-index:20;background:rgba(10,8,8,.72);backdrop-filter:blur(10px);opacity:0;pointer-events:none;transition:opacity .3s,background .2s}
+.up-b{position:fixed;left:50%;translate:-50% 0;bottom:14px;z-index:20;display:flex;gap:8px;opacity:0;pointer-events:none;transition:opacity .3s}
+.up-b .btn{background:rgba(10,8,8,.72);backdrop-filter:blur(10px);white-space:nowrap}.up-b .btn:hover{background:#fff}
+/* Nút chuyển tiếng Việt / tiếng Anh */
+.lg{display:flex;width:max-content;margin:10px 0 0 auto;border:1px solid rgba(255,255,255,.5);border-radius:99px;background:rgba(10,6,7,.45);font-size:14px;font-weight:600;line-height:1}.end .lg{margin-top:0}
+.lg>*{padding:11px 15px;border-radius:99px;transition:background .2s,color .2s}.lg b{background:#fff;color:#111}.lg a:hover{color:#ffb7a4}
 .up-b.on{opacity:1;pointer-events:auto}
 
 dialog{margin:auto;border:0;background:none;color:var(--w);max-width:none;max-height:none}
 dialog::backdrop{background:rgba(6,2,3,.92)}
 .pl{display:grid;gap:12px;width:min(calc(100vw - 32px),calc((100svh - 130px)*var(--r)))}
-.pl .fr{aspect-ratio:var(--r);background:#000}.pl iframe{width:100%;height:100%;border:0;display:block}
+.pl .fr{aspect-ratio:var(--r);background:#000}.pl iframe,.pl video{width:100%;height:100%;border:0;display:block;background:#000;object-fit:contain}
 .pl .ln{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 20px;font-size:16px}
 .pl .ln div{display:flex;gap:18px}.pl .ln div>*{text-decoration:underline;text-underline-offset:4px;padding:5px 0}
 #cv .pg{width:min(900px,calc(100vw - 32px));max-height:calc(100svh - 40px);overflow:auto}
@@ -246,7 +254,7 @@ dialog::backdrop{background:rgba(6,2,3,.92)}
   :root{--u:calc(100vw/700);--pad:20px;--sm:15px}
   .hero{height:min(150vw,92svh)}.hero .bg{object-position:50% 30%}
   .hero h1{font-size:13vw;top:36%}.yr{top:calc(36% + 27vw)}.hero:not(.end) .br{display:none}.tc{display:none}.tl,.tr{top:18px}.bl,.br{bottom:18px}
-  .end h2{font-size:15.5vw;top:55%}.key[src*=ctrl]{left:37%!important;top:14%!important}.tools svg{width:66%}.end .mail{font-size:19px}.end .br{display:none}
+  .end h2{font-size:15.5vw;top:55%}:lang(en) .end h2{font-size:14vw}.key[src*=ctrl]{left:37%!important;top:14%!important}.tools svg{width:66%}.end .mail{font-size:19px}.end .br{display:none}
   .coll{height:128vw}.coll .bg{object-position:50% 100%}.hello{bottom:18px}
 
   .about{grid-template-columns:minmax(0,1fr);gap:20px;padding-block:32px 44px}.me{font-size:11.7vw}.me::after{filter:blur(14px)}
@@ -255,7 +263,7 @@ dialog::backdrop{background:rgba(6,2,3,.92)}
   .ach h2{font-size:8.2vw;white-space:normal}.stats{grid-template-columns:1fr 1fr;margin-top:36vw}.stats li{height:auto;min-height:180px}.stats li:nth-child(2n){margin-top:28px}.stats b{font-size:12vw}.ach .film-a{top:29vw!important;width:190%!important}.ach .film-b{top:24vw!important}
   
   .toc{padding-bottom:40px}.toc .g{grid-template-columns:1fr;gap:26px}.toc h2{font-size:9vw}.toc li a{grid-template-columns:48px 1fr auto;padding:14px 0}.toc li b,.toc li .no{font-size:18px}
-  .proj{min-height:0}.proj .cor{top:20px}.stag{grid-template-columns:1fr 1fr;margin-top:44px;gap:14px}.stag figure:nth-child(n){margin-top:0}.stag figure:nth-child(even){margin-top:36px}.stag img,.stag .big img{height:44vw}.proj h2{font-size:11.6vw;margin-top:48px}
+  .proj .cor{top:20px}.stag{margin-top:44px;gap:0;aspect-ratio:350/761;grid-template:197fr 12fr 300fr 12fr 114fr 12fr 114fr/135fr 12fr 22fr 12fr 169fr}.stag figure{border-radius:6px}.stag .n1{grid-area:1/1/2/6}.stag .d1{grid-area:3/1/4/4}.stag .d2{grid-area:3/5/4/6}.stag .d3{grid-area:5/1/8/2}.stag .n2{grid-area:5/3/6/6}.stag .n3{grid-area:7/3/8/6}.proj h2{font-size:11.6vw;margin-top:48px}
   .div{height:96vw;min-height:0}.div h2{font-size:13vw;top:40%}.div .no{font-size:40vw;bottom:20px}.div>.ar{font-size:24px}
   .intro{grid-template-columns:1fr}.intro .nm{font-size:18px;gap:6px 22px}
   .cs .top .tag{font-size:13px}.cs .cl{font-size:27px}.cs .cl small{font-size:16px}.cs .ov{grid-template-columns:1fr;gap:8px}.cs .ov span{padding:0}.cs .ov p{font-size:23px}.cs .inf{display:grid;grid-template-columns:1fr 1fr;gap:18px 16px}.num:first-of-type{margin-left:0}.num b{font-size:44px}
@@ -316,7 +324,7 @@ dialog::backdrop{background:rgba(6,2,3,.92)}
   <img class="key" data-d="-14" src="img/v4/key-ctrl.webp" alt="" style="width:11%;left:9%;top:21%" />
   <img class="key" data-d="24" src="img/v4/key-i.webp" alt="" style="width:9%;left:60%;top:62%" />
   <img class="key" data-d="-34" src="img/v4/key-o.webp" alt="" style="width:15%;left:89%;top:70%;filter:blur(4px)" />
-  <div class="c tl">HUY ĐẶNG /<br />VIDEO EDITOR</div><div class="c tc">Kể chuyện bằng những thước phim</div><div class="c tr">HUY ĐẶNG /<br />DIGITAL MARKETING</div>
+  <div class="c tl">HUY ĐẶNG /<br />VIDEO EDITOR</div><div class="c tc">Kể chuyện bằng những thước phim</div><div class="c tr">HUY ĐẶNG /<br />DIGITAL MARKETING<div class="lg" role="group" aria-label="Ngôn ngữ"><b aria-current="true">VI</b><a data-lg href="en" hreflang="en" lang="en" aria-label="English">EN</a></div></div>
   <div class="c bl"><b>Liên hệ: <svg class="ar"><use href="#a"/></svg></b><br /><a href="mailto:huydangforwork@gmail.com">huydangforwork@gmail.com</a></div>
   <div class="c br">huydangeditor.io.vn</div>
 </section>
@@ -393,12 +401,12 @@ dialog::backdrop{background:rgba(6,2,3,.92)}
 <section class="slide paper proj">
   <svg class="ar lf cor"><use href="#a"/></svg>
   <div class="stag">
-    <figure class="big"><img src="img/v4/d-khoa.webp" alt="" loading="lazy" /><figcaption>[Product]</figcaption></figure>
-    <figure><img src="img/v4/e-aloh26.webp" alt="" loading="lazy" style="object-position:92% 50%" /><figcaption>[Event]</figcaption></figure>
-    <figure><img src="img/v4/d-bien.webp" alt="" loading="lazy" /><figcaption>[Travel]</figcaption></figure>
-    <figure class="big"><img src="img/v4/t-horus.webp" alt="" loading="lazy" style="object-position:46% 50%" /><figcaption>[Business]</figcaption></figure>
-    <figure><img src="img/v3/m-rtv.webp" alt="" loading="lazy" /><figcaption>[Esports]</figcaption></figure>
-    <figure><img src="img/v4/p-noel.webp" alt="" loading="lazy" style="object-position:50% 45%" /><figcaption>[Beauty]</figcaption></figure>
+    <figure class="n1"><img src="img/v4/d-vifa.webp" alt="" loading="lazy" /><figcaption>[Event]</figcaption></figure>
+    <figure class="d1"><img src="img/v4/d-sanpham.webp" alt="" loading="lazy" /><figcaption>[Product]</figcaption></figure>
+    <figure class="d2"><img src="img/v4/s-bien.webp" alt="" loading="lazy" /><figcaption>[Travel]</figcaption></figure>
+    <figure class="d3"><img src="img/v4/p-noel.webp" alt="" loading="lazy" /><figcaption>[Beauty]</figcaption></figure>
+    <figure class="n2"><img src="img/v4/t-horus.webp" alt="" loading="lazy" /><figcaption>[Business]</figcaption></figure>
+    <figure class="n3"><img src="img/v3/m-rtv.webp" alt="" loading="lazy" /><figcaption>[Esports]</figcaption></figure>
   </div>
   <h2><span class="mb">Về các dự án</span></h2>
 </section>
@@ -472,13 +480,13 @@ dialog::backdrop{background:rgba(6,2,3,.92)}
   <img class="key" data-d="26" src="img/v4/key-h.webp" alt="" loading="lazy" style="width:14%;left:70%;top:4%" />
   <img class="key" data-d="-20" src="img/v4/key-d.webp" alt="" loading="lazy" style="width:12%;left:10%;top:58%;filter:blur(2px)" />
   <h2><span class="mb l">Cảm ơn</span><span class="mb">đã xem</span></h2>
-  <div class="c tl">HUY ĐẶNG /<br />VIDEO EDITOR</div>
+  <div class="c tl">HUY ĐẶNG /<br />VIDEO EDITOR</div><div class="c tr"><div class="lg" role="group" aria-label="Ngôn ngữ"><b aria-current="true">VI</b><a data-lg href="en" hreflang="en" lang="en" aria-label="English">EN</a></div></div>
   <div class="c bl"><a class="mail" href="mailto:huydangforwork@gmail.com">huydangforwork@gmail.com</a><div class="ls"><a href="https://zalo.me/0971627929" target="_blank" rel="noopener">Zalo 0971 627 929</a><a href="img/PORTFOLIO.pdf" target="_blank" rel="noopener">Portfolio PDF</a></div></div>
   <div class="c br">huydangeditor.io.vn</div>
 </section>
 </main>
 
-<a class="btn up-b" href="#mucluc">Mục lục</a>
+<div class="up-b"><a class="btn" href="#mucluc">Mục lục</a><a class="btn" data-lg href="en" hreflang="en" lang="en" aria-label="English">EN</a></div>
 <dialog id="player" aria-labelledby="pt"><div class="pl"><div class="hd"><b id="pt"></b><button type="button" class="x" data-x aria-label="Đóng"><svg viewBox="0 0 24 24"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div><div class="fw"><div class="fr"></div><button type="button" class="nv pv" data-step="-1" aria-label="Video trước"><svg viewBox="0 0 24 24"><path d="M15 4l-8 8 8 8"/></svg></button><button type="button" class="nv nx" data-step="1" aria-label="Video sau"><svg viewBox="0 0 24 24"><path d="M9 4l8 8-8 8"/></svg></button></div><div class="ln"><a target="_blank" rel="noopener">Xem thêm trên Drive</a></div></div></dialog>
 <dialog id="cv" aria-label="CV"><div class="pg"><div class="bz"><span>CV Đặng Hoài Huy</span><button type="button" data-x>Đóng</button></div><img src="img/v4/cv.webp" width="2000" height="2829" loading="lazy" alt="CV Đặng Hoài Huy" /></div></dialog>
 
@@ -617,7 +625,7 @@ if (!calm) {
   };
   /* 2. những con số: hiện từng số ở giữa, đếm lên; số cuối về ô của mình, ba ô kia hiện theo */
   const story = $('.story'), ach = $('.ach', story), fa = $('.film-a', ach), fb = $('.film-b', ach);
-  const cards = $$('.stats li', ach).map(li => { const b = $('b', li), full = $('.s', b).textContent, m = full.match(/^([\d.]+)(.*)$/); b.setAttribute('aria-label', full); return {li, sp: $$('span', b), full, to: +m[1], un: m[2], dec: m[2].includes('tỷ') || m[1].includes('.') ? 1 : 0}; });
+  const cards = $$('.stats li', ach).map(li => { const b = $('b', li), full = $('.s', b).textContent, m = full.match(/^([\d.]+)(.*)$/); b.setAttribute('aria-label', full); return {li, sp: $$('span', b), full, to: +m[1], un: m[2], dec: /tỷ|B/.test(m[2]) || m[1].includes('.') ? 1 : 0}; });
   let beat = 1, S0 = 2.1, w = 0, more = 0;
   const setup = () => {
     story.classList.add('pin'); if (ach.scrollHeight > ach.clientHeight + 2 && $('.stats').offsetTop + $('.stats').offsetHeight > ach.clientHeight - 8) story.classList.remove('pin');
@@ -663,12 +671,24 @@ if (!calm) {
   ['pointerdown', 'keydown', 'click', 'touchstart'].forEach(k => addEventListener(k, () => on && halt(), {passive: true, capture: true}));
 }
 
+/* đổi ngôn ngữ: sang trang kia vẫn đứng đúng phần đang xem */
+const parts = () => $$('main>*').filter(e => e.offsetHeight);
+document.addEventListener('click', e => { if (!e.target.closest('[data-lg]')) return; const l = parts(), y = innerHeight * .4, i = l.findLastIndex(x => x.getBoundingClientRect().top <= y), r = l[i]?.getBoundingClientRect(); try { scrollY > 80 && r ? sessionStorage.setItem('lg', JSON.stringify([i, (y - r.top) / r.height])) : sessionStorage.removeItem('lg'); } catch {} });
+try { const lg = JSON.parse(sessionStorage.getItem('lg')); sessionStorage.removeItem('lg'); if (lg) { let free = 0; const back = () => { if (free) return; const x = parts()[lg[0]]; if (!x) return; const r = x.getBoundingClientRect(); scrollTo({top: scrollY + r.top + lg[1] * r.height - innerHeight * .4, behavior: 'instant'}); };
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(k => addEventListener(k, () => free = 1, {passive: true, once: true})); back(); document.fonts?.ready.then(() => requestAnimationFrame(back)); addEventListener('load', () => setTimeout(back, 60)); } } catch {}
+
 /* xem video */
 const player = $('#player'), box = $('.pl', player); let cur = 0;
+/* Trình phát: file nén nhẹ video/<id>.mp4 chạy ngay khi bấm; chưa có file thì mới dùng khung của Drive (phải bấm thêm lần nữa) */
 const frame = v => Object.assign(document.createElement('iframe'), {src: `https://drive.google.com/file/d/${v.id}/preview`, allow: 'autoplay; fullscreen', title: v.t});
-function show(i) { cur = (i + order.length) % order.length; const v = order[cur]; box.style.setProperty('--r', v.r); $('.fr', box).replaceChildren(frame(v)); $('#pt').textContent = `${cur + 1}/${order.length}`; $('a', box).href = `https://drive.google.com/file/d/${v.id}/view`; }
+const clip = v => { const m = Object.assign(document.createElement('video'), {controls: true, autoplay: true, playsInline: true, preload: 'auto', poster: src(v.p), src: `video/${v.id}.mp4`}); m.setAttribute('aria-label', v.t);
+  m.addEventListener('error', () => m.isConnected && m.replaceWith(frame(v)), {once: true}); return m; };
+const start = m => m.play().catch(() => {}); /* gọi ngay trong lúc bấm để điện thoại cho phát có tiếng */
+document.addEventListener('play', e => $$('video').forEach(m => m !== e.target && m.pause()), true);
+const away = new IntersectionObserver(es => es.forEach(e => !e.isIntersecting && !document.fullscreenElement && e.target.pause()));
+function show(i) { cur = (i + order.length) % order.length; const v = order[cur], m = clip(v); box.style.setProperty('--r', v.r); $('.fr', box).replaceChildren(m); start(m); $('#pt').textContent = `${cur + 1}/${order.length}`; $('a', box).href = `https://drive.google.com/file/d/${v.id}/view`; }
 document.addEventListener('click', e => {
-  const inl = e.target.closest('[data-in]'); if (inl) return inl.replaceWith(frame(order.find(v => v.id === inl.dataset.in)));
+  const inl = e.target.closest('[data-in]'); if (inl) { const m = clip(order.find(v => v.id === inl.dataset.in)); inl.replaceWith(m); away.observe(m); return start(m); }
   const c = e.target.closest('[data-id]'); if (c) { player.showModal(); return show(order.findIndex(v => v.id === c.dataset.id)); }
   if (e.target.closest('[data-cv]')) return $('#cv').showModal();
   const s = e.target.closest('[data-step]'); if (s) return show(cur + +s.dataset.step);
